@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111419">
+  <title>TurnSieve · 快速上手</title>
+  <meta name="description" content="追踪一次结账测试从失败到重试通过的过程，再比较两次运行的 token 用量。">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="stylesheet" href="tour.css">
+  <script src="tour.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="kicker">
+      <span class="tour">快速上手</span>
+      <span class="category">AI 编程分析</span>
+    </div>
+    <nav aria-label="语言">
+      <a lang="en" hreflang="en" href="./">English</a>
+      <span lang="zh-Hans" aria-current="page">简体中文</span>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>TurnSieve</h1>
+        <p>追踪一次结账测试从失败到重试通过的过程，再比较两次运行的 token 用量。</p>
+      </div>
+      <a class="launch" href="../">打开应用 <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="walkthrough">
+      <figure>
+        <div class="screen">
+          <video id="demo" width="1920" height="1080" poster="poster.jpg" src="demo.mp4"
+                 controls playsinline preload="none" aria-label="TurnSieve · 快速上手">
+            <track kind="captions" srclang="en" label="English" src="en.vtt">
+            <track kind="captions" srclang="zh-Hans" label="简体中文" src="zh.vtt" default>
+          </video>
+          <img src="poster.jpg" width="1920" height="1080" alt="示例运行的 token 时间线上有三个错误标记，检查器中显示失败的结账测试。" hidden>
+        </div>
+        <figcaption>
+          <span class="captions"><span aria-hidden="true">CC</span> 简体中文 · 英语</span>
+          <a href="poster.jpg">查看静帧 <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <p id="unavailable" class="message" tabindex="-1" role="status" hidden>视频无法播放。请参阅各步骤的文字说明。</p>
+        <p id="missing-track" class="message" role="status" hidden>部分字幕无法加载。每个步骤均附有文字说明。</p>
+      </figure>
+
+      <section aria-labelledby="chapters" data-play="从此处播放">
+        <div class="section-heading">
+          <h2 id="chapters">操作步骤</h2>
+          <span class="duration">0:15</span>
+        </div>
+        <ol role="list">
+          <li>
+            <h3 data-start="0.000"><span class="time">0:00</span> 定位失败的命令</h3>
+            <p>选择示例时间线上的第一个红色菱形。在 <strong>Inspector</strong> 中查看失败的测试命令和输出。</p>
+          </li>
+          <li>
+            <h3 data-start="2.643"><span class="time">0:02</span> 追踪重试结果</h3>
+            <p>选择 <strong>Retried here</strong>，可以看到第一次重试仍然失败。再选择 <strong>Recovered on retry</strong>，查看测试通过时的结果。</p>
+          </li>
+          <li>
+            <h3 data-start="6.253"><span class="time">0:06</span> 对比两次运行</h3>
+            <p>打开 <strong>Compare</strong>，比较两种修复方案的耗时、工具调用次数和 token 总量。交换两次运行的位置即可反向比较。</p>
+          </li>
+          <li>
+            <h3 data-start="11.114"><span class="time">0:11</span> 检查汇总报告</h3>
+            <p>回到 <strong>Explorer</strong>，打开 <strong>Safe report</strong>。先检查 JSON 中的计数和时长，再复制或下载报告。</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>两次运行都是模拟示例。分享真实报告时请注意，仅凭精确的统计数字也可能识别出某次运行。</p>
+    <div>
+      <a href="https://github.com/cobalt-otter/turnsieve">源代码</a>
+      <a href="https://github.com/cobalt-otter/turnsieve/releases/tag/v0.1.0">下载 <span>v0.1.0</span></a>
+    </div>
+  </footer>
+</body>
+</html>

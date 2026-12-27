@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111419">
+  <title>TurnSieve · Quick tour</title>
+  <meta name="description" content="Trace a failed test through its retries and compare token use across two runs.">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="zh-Hans" href="zh.html">
+  <link rel="stylesheet" href="tour.css">
+  <script src="tour.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="kicker">
+      <span class="tour">Quick tour</span>
+      <span class="category">AI development</span>
+    </div>
+    <nav aria-label="Language">
+      <span lang="en" aria-current="page">English</span>
+      <a lang="zh-Hans" hreflang="zh-Hans" href="zh.html">简体中文</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="intro">
+      <div>
+        <h1>TurnSieve</h1>
+        <p>Trace a failed test through its retries and compare token use across two runs.</p>
+      </div>
+      <a class="launch" href="../">Open app <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="walkthrough">
+      <figure>
+        <div class="screen">
+          <video id="demo" width="1920" height="1080" poster="poster.jpg" src="demo.mp4"
+                 controls playsinline preload="none" aria-label="TurnSieve · Quick tour">
+            <track kind="captions" srclang="en" label="English" src="en.vtt" default>
+            <track kind="captions" srclang="zh-Hans" label="简体中文" src="zh.vtt">
+          </video>
+          <img src="poster.jpg" width="1920" height="1080" alt="A timeline of token counts with three error markers and the failed checkout test open in the inspector." hidden>
+        </div>
+        <figcaption>
+          <span class="captions"><span aria-hidden="true">CC</span> English · 简体中文</span>
+          <a href="poster.jpg">View still <span aria-hidden="true">↗</span></a>
+        </figcaption>
+        <p id="unavailable" class="message" tabindex="-1" role="status" hidden>Video unavailable. Follow the written steps in Chapters.</p>
+        <p id="missing-track" class="message" role="status" hidden>A caption track is unavailable. Each chapter includes written instructions.</p>
+      </figure>
+
+      <section aria-labelledby="chapters" data-play="Play from">
+        <div class="section-heading">
+          <h2 id="chapters">Chapters</h2>
+          <span class="duration">0:15</span>
+        </div>
+        <ol role="list">
+          <li>
+            <h3 data-start="0.000"><span class="time">0:00</span> Find the failure</h3>
+            <p>Select the first red diamond in the sample timeline. Read the failed test command and its output in <strong>Inspector</strong>.</p>
+          </li>
+          <li>
+            <h3 data-start="2.643"><span class="time">0:02</span> Follow the retries</h3>
+            <p>Choose <strong>Retried here</strong>. The next attempt also failed. Follow <strong>Recovered on retry</strong> to the passing result.</p>
+          </li>
+          <li>
+            <h3 data-start="6.253"><span class="time">0:06</span> Compare the runs</h3>
+            <p>Open <strong>Compare</strong> to see elapsed time, tool calls and token totals for both checkout fixes. Swap the runs to reverse the comparison.</p>
+          </li>
+          <li>
+            <h3 data-start="11.114"><span class="time">0:11</span> Inspect the report</h3>
+            <p>Return to <strong>Explorer</strong> and open <strong>Safe report</strong>. Review the counts and durations in the JSON before copying or downloading it.</p>
+          </li>
+        </ol>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Both runs are synthetic. In real reports, precise counts can identify a particular run.</p>
+    <div>
+      <a href="https://github.com/cobalt-otter/turnsieve">Source code</a>
+      <a href="https://github.com/cobalt-otter/turnsieve/releases/tag/v0.1.0">Download <span>v0.1.0</span></a>
+    </div>
+  </footer>
+</body>
+</html>

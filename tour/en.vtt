@@ -1,0 +1,14 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.603
+Start at the failing command
+
+00:00:02.643 --> 00:00:06.213
+Follow the retry to the passing result
+
+00:00:06.253 --> 00:00:11.074
+Compare both runs side by side
+
+00:00:11.114 --> 00:00:14.775
+Review the aggregate JSON before sharing
+
