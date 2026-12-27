@@ -1,0 +1,69 @@
+{
+  "bad-deltas": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"input_tokens":100,"cached_input_tokens":0}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":101,"input_tokens":101,"cached_input_tokens":80}}}}
+  ],
+  "decreasing-gap": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"input_tokens":100}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":101}}}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":102,"input_tokens":2,"output_tokens":100}}}}
+  ],
+  "empty-api-errors": [
+    {"timestamp":0,"type":"assistant","isApiErrorMessage":true,"message":{"id":"error","content":[],"usage":{"input_tokens":1,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}},
+    {"timestamp":1,"type":"assistant","isApiErrorMessage":true,"message":{"id":"error","content":[],"usage":{"input_tokens":1,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}}
+  ],
+  "hidden-block-end-first": [
+    {"timestamp":0,"type":"response_item","payload":{"type":"function_call","call_id":"a","name":"exec_command","arguments":"{\"cmd\":\"test\"}"}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"exec_command_end","call_id":"a","stdout":"HIDDEN_RESULT","exit_code":0}},
+    {"timestamp":2,"type":"response_item","payload":{"type":"function_call_output","call_id":"a","output":[{"type":"output_text","channel":"analysis","text":"HIDDEN_RESULT"}]}}
+  ],
+  "hidden-block-end-last": [
+    {"timestamp":0,"type":"response_item","payload":{"type":"function_call","call_id":"a","name":"exec_command","arguments":"{\"cmd\":\"test\"}"}},
+    {"timestamp":1,"type":"response_item","payload":{"type":"function_call_output","call_id":"a","output":[{"type":"output_text","channel":"analysis","text":"HIDDEN_RESULT"}]}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"exec_command_end","call_id":"a","stdout":"HIDDEN_RESULT","exit_code":0}}
+  ],
+  "invalid-info": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":0}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":"invalid"}}
+  ],
+  "last-input-larger": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":6,"input_tokens":1,"output_tokens":5},"last_token_usage":{"total_tokens":5,"input_tokens":4,"output_tokens":1}}}}
+  ],
+  "last-larger": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":5},"last_token_usage":{"total_tokens":500}}}}
+  ],
+  "missing-info": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":0}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count"}}
+  ],
+  "null-args": [
+    {"timestamp":0,"type":"response_item","payload":{"type":"function_call","call_id":"a","name":"read_file","arguments":"null"}},
+    {"timestamp":1,"type":"response_item","payload":{"type":"function_call_output","call_id":"a","output":"Exit code: 1"}},
+    {"timestamp":2,"type":"response_item","payload":{"type":"function_call","call_id":"b","name":"read_file","arguments":"null"}},
+    {"timestamp":3,"type":"response_item","payload":{"type":"function_call_output","call_id":"b","output":"Exit code: 0"}}
+  ],
+  "result-before-call": [
+    {"timestamp":0,"type":"response_item","payload":{"type":"function_call_output","call_id":"a","output":"Exit code: 1"}},
+    {"timestamp":1,"type":"response_item","payload":{"type":"function_call","call_id":"a","name":"exec_command","arguments":"{\"cmd\":\"test\"}"}},
+    {"timestamp":2,"type":"response_item","payload":{"type":"function_call","call_id":"b","name":"exec_command","arguments":"{\"cmd\":\"test\"}"}},
+    {"timestamp":3,"type":"response_item","payload":{"type":"function_call_output","call_id":"b","output":"Exit code: 0"}}
+  ],
+  "same-line-failure": [
+    {"timestamp":0,"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","id":"a","input":{"file_path":"x"}},{"type":"tool_use","name":"Read","id":"b","input":{"file_path":"x"}}],"usage":{"input_tokens":1,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}},
+    {"timestamp":1,"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"a","is_error":false,"content":"X"},{"type":"tool_result","tool_use_id":"b","is_error":true,"content":"X"}]}},
+    {"timestamp":2,"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","id":"c","input":{"file_path":"x"}}],"usage":{"input_tokens":1,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}},
+    {"timestamp":3,"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"c","is_error":false,"content":"X"}]}}
+  ],
+  "same-line-success": [
+    {"timestamp":0,"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","id":"a","input":{"file_path":"x"}},{"type":"tool_use","name":"Read","id":"b","input":{"file_path":"x"}}],"usage":{"input_tokens":1,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}},
+    {"timestamp":1,"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"a","is_error":true,"content":"X"},{"type":"tool_result","tool_use_id":"b","is_error":false,"content":"X"}]}},
+    {"timestamp":2,"type":"assistant","message":{"content":[{"type":"tool_use","name":"Read","id":"c","input":{"file_path":"x"}}],"usage":{"input_tokens":1,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0}}},
+    {"timestamp":3,"type":"user","message":{"content":[{"type":"tool_result","tool_use_id":"c","is_error":false,"content":"X"}]}}
+  ],
+  "truncated-args": [
+    {"timestamp":0,"type":"response_item","payload":{"type":"function_call","call_id":"a","name":"read_file","arguments":"{\"path\":"}},
+    {"timestamp":1,"type":"response_item","payload":{"type":"function_call_output","call_id":"a","output":"Exit code: 1"}},
+    {"timestamp":2,"type":"response_item","payload":{"type":"function_call","call_id":"b","name":"read_file","arguments":"{\"path\":"}},
+    {"timestamp":3,"type":"response_item","payload":{"type":"function_call_output","call_id":"b","output":"Exit code: 0"}}
+  ]
+}

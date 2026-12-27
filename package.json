@@ -1,0 +1,65 @@
+{
+  "name": "turnsieve",
+  "version": "0.1.0",
+  "description": "A local flight recorder viewer and budget checker for exported AI coding runs",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "bin": {
+    "turnsieve": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist/*.js",
+    "dist/core",
+    "docs",
+    "README.zh-CN.md",
+    "fixtures/claude-checkout.jsonl",
+    "fixtures/codex-checkout.jsonl",
+    "CONTRIBUTING.md",
+    "public/NOTICES.txt"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "build:cli": "tsc -p tsconfig.cli.json && node -e \"require('node:fs').chmodSync('dist/cli.js',0o755)\"",
+    "build:web": "vite build",
+    "build": "npm run typecheck && npm run build:cli && npm run build:web",
+    "test": "npm run build:cli && node --test tests/*.test.mjs",
+    "test:e2e": "npm run build:web && playwright test",
+    "fixtures": "node fixtures/generate.mjs",
+    "prepack": "npm run build:cli",
+    "build:offline": "node scripts/portable.mjs",
+    "test:offline": "npm run build:offline && node scripts/test-offline.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@fontsource-variable/geist": "6.0.0",
+    "@fontsource-variable/geist-mono": "6.0.0",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "lucide-react": "1.96.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vite": "8.4.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cobalt-otter/turnsieve.git"
+  },
+  "homepage": "https://cobalt-otter.github.io/turnsieve/",
+  "bugs": {
+    "url": "https://github.com/cobalt-otter/turnsieve/issues"
+  }
+}

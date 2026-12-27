@@ -1,0 +1,13 @@
+node_modules/
+dist/
+site/
+playwright-report/
+test-results/
+*.tgz
+*.log
+.DS_Store
+.env*
+*.jsonl
+!fixtures/claude-checkout.jsonl
+!fixtures/codex-checkout.jsonl
+portable/

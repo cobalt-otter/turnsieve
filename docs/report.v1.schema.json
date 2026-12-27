@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TurnSieve safe aggregate report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "totals"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elapsedMs",
+        "toolMs",
+        "totalTokens",
+        "inputTokens",
+        "outputTokens",
+        "cacheReadTokens",
+        "cacheWriteTokens",
+        "calls",
+        "openCalls",
+        "unknownOutcomes",
+        "errors",
+        "retries",
+        "recoveries",
+        "loopSignals",
+        "messages",
+        "skippedRecords",
+        "warnings"
+      ],
+      "properties": {
+        "elapsedMs": {
+          "$ref": "#/$defs/measurement"
+        },
+        "toolMs": {
+          "$ref": "#/$defs/measurement"
+        },
+        "totalTokens": {
+          "$ref": "#/$defs/measurement"
+        },
+        "inputTokens": {
+          "$ref": "#/$defs/measurement"
+        },
+        "outputTokens": {
+          "$ref": "#/$defs/measurement"
+        },
+        "cacheReadTokens": {
+          "$ref": "#/$defs/measurement"
+        },
+        "cacheWriteTokens": {
+          "$ref": "#/$defs/measurement"
+        },
+        "calls": {
+          "$ref": "#/$defs/measurement"
+        },
+        "openCalls": {
+          "$ref": "#/$defs/measurement"
+        },
+        "unknownOutcomes": {
+          "$ref": "#/$defs/measurement"
+        },
+        "errors": {
+          "$ref": "#/$defs/measurement"
+        },
+        "retries": {
+          "$ref": "#/$defs/measurement"
+        },
+        "recoveries": {
+          "$ref": "#/$defs/measurement"
+        },
+        "loopSignals": {
+          "$ref": "#/$defs/measurement"
+        },
+        "messages": {
+          "$ref": "#/$defs/measurement"
+        },
+        "skippedRecords": {
+          "$ref": "#/$defs/measurement"
+        },
+        "warnings": {
+          "$ref": "#/$defs/measurement"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "measurement": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 9007199254740991
+    }
+  }
+}

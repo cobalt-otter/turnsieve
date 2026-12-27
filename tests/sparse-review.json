@@ -1,0 +1,30 @@
+{
+  "reclassified-cache": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"input_tokens":80,"output_tokens":20}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100},"last_token_usage":{"total_tokens":100,"cached_input_tokens":0}}}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":180,"input_tokens":80,"output_tokens":100,"cached_input_tokens":80}}}}
+  ],
+  "unchanged-cache": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"input_tokens":80,"output_tokens":20}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100},"last_token_usage":{"total_tokens":100,"cached_input_tokens":0}}}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":180,"input_tokens":80,"output_tokens":100,"cached_input_tokens":0}}}}
+  ],
+  "sparse-middle": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"input_tokens":80,"output_tokens":20}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":110},"last_token_usage":{"total_tokens":60,"cached_input_tokens":0}}}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":160,"input_tokens":80,"output_tokens":80,"cached_input_tokens":80}}}}
+  ],
+  "sparse-control": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"input_tokens":80,"output_tokens":20}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":110},"last_token_usage":{"total_tokens":60,"cached_input_tokens":0}}}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":160,"input_tokens":80,"output_tokens":80,"cached_input_tokens":50}}}}
+  ],
+  "gap-last-nonreason": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":10,"output_tokens":10}}}},
+    {"timestamp":1,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":10},"last_token_usage":{"total_tokens":10,"reasoning_output_tokens":0}}}},
+    {"timestamp":2,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":20,"output_tokens":10,"reasoning_output_tokens":10}}}}
+  ],
+  "cache-sparse": [
+    {"timestamp":0,"type":"event_msg","payload":{"type":"token_count","info":{"total_token_usage":{"total_tokens":100,"cached_input_tokens":75,"output_tokens":20}}}}
+  ]
+}
