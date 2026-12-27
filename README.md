@@ -2,7 +2,7 @@
 
 **Find the failed tool call, its retry and the tokens spent along the way.** Drop exported Codex CLI rollouts or Claude Code transcripts into the browser to find long commands, repeated work and failed calls. Follow a retry to the result that fixed it. Compare two runs or check a token budget in CI.
 
-[Open the demo](https://cobalt-otter.github.io/turnsieve/) · [Download offline HTML](https://github.com/cobalt-otter/turnsieve/releases/latest/download/turnsieve-0.1.0.html) · [简体中文](README.zh-CN.md) · [Data coverage](docs/coverage.md) · [Safe report](docs/privacy.md) · [Contributing](CONTRIBUTING.md)
+[Open the demo](https://cobalt-otter.github.io/turnsieve/) · [Watch the quick tour](https://cobalt-otter.github.io/turnsieve/tour/) · [Download offline HTML](https://github.com/cobalt-otter/turnsieve/releases/latest/download/turnsieve-0.1.0.html) · [简体中文](README.zh-CN.md) · [Data coverage](docs/coverage.md) · [Safe report](docs/privacy.md) · [Contributing](CONTRIBUTING.md)
 
 [![The token timeline with a failed command and a direct link to its retry](assets/explorer.png)](https://cobalt-otter.github.io/turnsieve/)
 

@@ -2,7 +2,7 @@
 
 **在本地回看 AI 编程过程。** 把已导出的 Codex CLI 或 Claude Code 会话记录拖进浏览器，找到耗时的命令、重复操作和失败的调用。沿着重试记录查看哪次操作恢复了正常，也可以对比两次运行，或在 CI 中检查 token 预算。
 
-[打开演示](https://cobalt-otter.github.io/turnsieve/) · [下载离线版](https://github.com/cobalt-otter/turnsieve/releases/latest/download/turnsieve-0.1.0.html) · [English](README.md) · [数据覆盖范围](docs/coverage.md) · [安全报告](docs/privacy.md) · [参与贡献](CONTRIBUTING.md)
+[打开演示](https://cobalt-otter.github.io/turnsieve/) · [看分段演示](https://cobalt-otter.github.io/turnsieve/tour/zh.html) · [下载离线版](https://github.com/cobalt-otter/turnsieve/releases/latest/download/turnsieve-0.1.0.html) · [English](README.md) · [数据覆盖范围](docs/coverage.md) · [安全报告](docs/privacy.md) · [参与贡献](CONTRIBUTING.md)
 
 [![TurnSieve 时间线、失败命令和重试入口](assets/explorer.png)](https://cobalt-otter.github.io/turnsieve/)
 
